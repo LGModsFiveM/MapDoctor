@@ -1,6 +1,7 @@
 name: Release
 
-# Push a tag like v1.0.0 to build LGModsMapDoctor.exe and publish it as a GitHub release.
+# Push a tag like v1.0.0 to build LGModsMapDoctor.exe into a draft release. sign-release.ps1 then signs it
+# and publishes the release, since the signing key is in Certum's cloud and can only be reached from my PC.
 on:
   push:
     tags: ['v*']
@@ -28,7 +29,7 @@ jobs:
             -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
             -p:EnableCompressionInSingleFile=true -p:DebugType=none -p:Version=$version -o publish
 
-      - name: Publish the release
+      - name: Make the draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create ${{ github.ref_name }} publish/LGModsMapDoctor.exe --title "Map Doctor ${{ github.ref_name }}" --generate-notes
+        run: gh release create ${{ github.ref_name }} publish/LGModsMapDoctor.exe --draft --title "Map Doctor ${{ github.ref_name }}" --generate-notes
