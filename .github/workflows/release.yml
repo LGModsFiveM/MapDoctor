@@ -1,7 +1,6 @@
 name: Release
 
-# Push a tag like v1.0.0 to build LGModsMapDoctor.exe into a draft release. sign-release.ps1 then signs it
-# and publishes the release, since the signing key is in Certum's cloud and can only be reached from my PC.
+# Push a tag like v1.0.0 to build LGModsMapDoctor.exe into a draft release, then publish it once it's been checked.
 on:
   push:
     tags: ['v*']

@@ -146,14 +146,13 @@ Tests:
 dotnet test
 ```
 
-Releasing: push a version tag and GitHub Actions builds the exe into a draft release. Then sign it and publish
-the release with `sign-release.ps1`, which needs the [GitHub CLI](https://cli.github.com/) logged in and
-SimplySign Desktop running with the Certum code signing certificate.
+Releasing: push a version tag and GitHub Actions builds the exe into a draft release. Publish it from the
+Releases page, or with the [GitHub CLI](https://cli.github.com/).
 
 ```
 git tag v0.4.0
 git push origin v0.4.0
-powershell -ExecutionPolicy Bypass -File sign-release.ps1 v0.4.0
+gh release edit v0.4.0 --draft=false
 ```
 
 Every finding answers what players notice, where, and what to do. File names only appear under
